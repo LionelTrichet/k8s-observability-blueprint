@@ -68,7 +68,7 @@ The environment pulls public images and Helm charts:
 
 - `kindest/node`, pinned by digest;
 - kube-prometheus-stack, OpenTelemetry Collector and Tempo charts, pinned by exact chart version; their images follow the pinned chart versions;
-- `golang` and `gcr.io/distroless/static-debian13` base images for the demo.
+- `golang` and `gcr.io/distroless/static-debian13` base images for the demo, pinned by digest.
 
 CI verifies the checksums of kind, kubectl and Helm before installing them.
 
@@ -78,6 +78,7 @@ CI verifies the checksums of kind, kubectl and Helm before installing them.
 - `actions/checkout` runs with `persist-credentials: false`.
 - Triggers are `push` and `pull_request`; `pull_request_target` is not used.
 - No repository secrets, registry logins, cloud accounts or self-hosted runners.
+- GitHub Actions are pinned by full commit SHA, with the release tag in a comment.
 
 ## Known Limitations
 

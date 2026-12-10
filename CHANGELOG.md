@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Update the demo's OpenTelemetry modules to v1.48.0, `google.golang.org/grpc`
+  to v1.85.1 and `golang.org/x/net` to v0.65.0. govulncheck reported seven
+  vulnerabilities reachable from the demo in the previous versions
+  (GO-2026-6617, GO-2026-6612, GO-2026-6611, GO-2026-6603, GO-2026-6505,
+  GO-2026-6348, GO-2026-6061).
+- `make check` and CI run govulncheck v1.10.0 on the demo.
+- Build the demo with Go 1.27.5. Go 1.27.1 carries standard library
+  vulnerabilities fixed in later 1.27 patch releases.
+- Pin the `golang` and distroless base images of the demo by digest.
+- Pin `actions/checkout` and `actions/setup-go` by commit SHA, and move
+  setup-go to v7.1.0.
+
 ## [0.1.0]
 
 ### Added

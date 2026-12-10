@@ -61,7 +61,7 @@ Two namespaces: `observability` holds the Prometheus Operator, Prometheus, kube-
 
 | Component | Version |
 |-----------|---------|
-| Go | 1.27.1 |
+| Go | 1.27.5 |
 | kind | 0.32.0 |
 | Kubernetes (kind node) | 1.36.1, pinned by digest |
 | kubectl | 1.36.1 |
@@ -223,7 +223,7 @@ Kubernetes Observability Blueprint is a reproducible reference environment for v
 
 GitHub Actions on `ubuntu-24.04`, with `contents: read` permissions and no secrets:
 
-- **quality** — gofmt, `go vet`, `go test`, `docker build`, `helm lint`, `helm template` with rendered Collector and Prometheus regression checks, `bash -n`. No cluster.
+- **quality** — gofmt, `go vet`, `go test`, govulncheck, `docker build`, `helm lint`, `helm template` with rendered Collector and Prometheus regression checks, `bash -n`. No cluster.
 - **e2e** — installs pinned kind, kubectl and Helm from official release artifacts with checksum verification, then `make up` and `make test-e2e`. On failure it prints pods, Services, ServiceMonitors, events and component logs. `make down` always runs.
 
 CI needs no paid service, cloud account, registry login, self-hosted runner or external cluster.
@@ -231,7 +231,7 @@ CI needs no paid service, cloud account, registry login, self-hosted runner or e
 ## Development
 
 ```bash
-make check      # gofmt, go vet, go test, helm lint, helm template, bash -n
+make check      # gofmt, go vet, go test, govulncheck, helm lint, helm template, bash -n
 make unit       # go test ./... in demo/
 make build      # go build, docker build, helm lint and template
 ```

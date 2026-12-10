@@ -5,8 +5,9 @@ SHELL := /usr/bin/env bash
 include infra/versions.env
 
 DEMO_IMAGE := k8s-observability-blueprint/demo-service:$(DEMO_VERSION)
+GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@v1.10.0
 
-.PHONY: doctor fmt-check unit build helm-lint check up verify \
+.PHONY: doctor fmt-check unit vuln build helm-lint check up verify \
 	scenario-errors scenario-latency scenario-crash test-e2e grafana down
 
 doctor:
@@ -19,6 +20,9 @@ fmt-check:
 
 unit:
 	cd demo && go test ./...
+
+vuln:
+	cd demo && go run $(GOVULNCHECK) ./...
 
 build:
 	cd demo && go build ./...
@@ -40,6 +44,7 @@ helm-lint:
 check: fmt-check
 	cd demo && go vet ./...
 	cd demo && go test ./...
+	$(MAKE) --no-print-directory vuln
 	$(MAKE) --no-print-directory helm-lint
 	bash -n scripts/*.sh
 	@printf 'PASS: make check\n'
