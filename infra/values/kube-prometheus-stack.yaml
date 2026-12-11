@@ -1,4 +1,4 @@
-# kube-prometheus-stack 89.2.0 — Prometheus Operator, Prometheus, Grafana and
+# kube-prometheus-stack 96.2.1 — Prometheus Operator, Prometheus, Grafana and
 # kube-state-metrics only.
 
 alertmanager:

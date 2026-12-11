@@ -1,4 +1,4 @@
-# OpenTelemetry Collector chart 0.173.1: trace gateway only.
+# OpenTelemetry Collector chart 0.184.3: trace gateway only.
 
 mode: deployment
 replicaCount: 1

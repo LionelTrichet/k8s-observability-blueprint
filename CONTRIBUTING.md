@@ -4,8 +4,8 @@
 
 - Go 1.27.x
 - Docker
-- kind 0.32.x
-- kubectl 1.36.x
+- kind 0.33.x
+- kubectl 1.37.x
 - Helm 4.3.x
 - curl and jq
 

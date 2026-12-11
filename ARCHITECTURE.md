@@ -45,7 +45,7 @@ The workload uses the standard batch span processor and always-on sampling. The 
 
 ## Prometheus Discovery
 
-kube-prometheus-stack 89.2.0 defaults to selecting only ServiceMonitors that carry the Helm release label. The chart template falls back to `release: monitoring` when `serviceMonitorSelector` is empty and `serviceMonitorSelectorNilUsesHelmValues` is true.
+kube-prometheus-stack 96.2.1 defaults to selecting only ServiceMonitors that carry the Helm release label. The chart template falls back to `release: monitoring` when `serviceMonitorSelector` is empty and `serviceMonitorSelectorNilUsesHelmValues` is true.
 
 The values disable that fallback and set empty selectors:
 
@@ -63,7 +63,7 @@ The rendered Prometheus resource then contains `serviceMonitorSelector: {}` and 
 
 ## OpenTelemetry Collector
 
-- Chart 0.173.1, `mode: deployment`, one replica, `fullnameOverride: otel-collector`.
+- Chart 0.184.3, `mode: deployment`, one replica, `fullnameOverride: otel-collector`.
 - The image tag is not set: the pinned chart's `appVersion` selects it. The chart has no default image repository, so the repository is set to the Kubernetes distribution `otel/opentelemetry-collector-k8s`.
 - Only the OTLP gRPC port 4317 is enabled on the Service.
 - The ServiceAccount has no token and no ClusterRole.
@@ -80,7 +80,7 @@ The chart renders the `otlp` exporter under its current component name `otlp_grp
 
 ## Tempo
 
-- Chart 2.3.0 from the Grafana Community Helm Charts repository, Tempo 2.10.8.
+- Chart 3.2.2 from the Grafana Community Helm Charts repository, Tempo 3.1.2.
 - Single binary, one replica, local storage for traces and WAL, no persistence, 1 h retention, usage reporting disabled.
 - HTTP API on 3200, OTLP gRPC on 4317.
 - The OTLP receiver binds `0.0.0.0:4317` explicitly. A localhost-only receiver would reject the Collector in another pod.

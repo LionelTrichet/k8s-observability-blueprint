@@ -62,13 +62,13 @@ Two namespaces: `observability` holds the Prometheus Operator, Prometheus, kube-
 | Component | Version |
 |-----------|---------|
 | Go | 1.27.5 |
-| kind | 0.32.0 |
-| Kubernetes (kind node) | 1.36.1, pinned by digest |
-| kubectl | 1.36.1 |
-| Helm | 4.3.0 |
-| kube-prometheus-stack chart | 89.2.0 |
-| OpenTelemetry Collector chart | 0.173.1 |
-| Tempo chart | 2.3.0 (Tempo 2.10.8) |
+| kind | 0.33.0 |
+| Kubernetes (kind node) | 1.37.0, pinned by digest |
+| kubectl | 1.37.4 |
+| Helm | 4.3.3 |
+| kube-prometheus-stack chart | 96.2.1 |
+| OpenTelemetry Collector chart | 0.184.3 |
+| Tempo chart | 3.2.2 (Tempo 3.1.2) |
 | Prometheus client_golang | 1.24.1 |
 | OpenTelemetry Go | 1.44.0 |
 
@@ -76,7 +76,7 @@ All versions live in [`infra/versions.env`](infra/versions.env). Nothing uses `l
 
 ## Quick Start
 
-Requirements: Docker, kind 0.32.x, kubectl 1.36.x, Helm 4.3.x, Go 1.27.x, curl and jq. Nothing is installed automatically.
+Requirements: Docker, kind 0.33.x, kubectl 1.37.x, Helm 4.3.x, Go 1.27.x, curl and jq. Nothing is installed automatically.
 
 ```bash
 make doctor

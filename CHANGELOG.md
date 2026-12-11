@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Update the pinned stack: kind 0.33.0 with a Kubernetes 1.37.0 node image,
+  kubectl 1.37.4, Helm 4.3.3, kube-prometheus-stack 96.2.1, OpenTelemetry
+  Collector chart 0.184.3 and Tempo chart 3.2.2 (Tempo 3.1.2). Tempo 3
+  replaces the compactor with a backend scheduler and worker; the chart
+  renders `tempo.retention` into both, so the values file is unchanged.
+
 ### Security
 
 - Update the demo's OpenTelemetry modules to v1.48.0, `google.golang.org/grpc`

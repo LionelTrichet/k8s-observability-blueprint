@@ -8,9 +8,9 @@ permissions:
   contents: read
 
 env:
-  KIND_VERSION: "0.32.0"
-  KUBECTL_VERSION: "1.36.1"
-  HELM_VERSION: "4.3.0"
+  KIND_VERSION: "0.33.0"
+  KUBECTL_VERSION: "1.37.4"
+  HELM_VERSION: "4.3.3"
 
 jobs:
   quality:

@@ -1,4 +1,4 @@
-# Tempo chart 2.3.0 (Tempo 2.10.8): single binary, ephemeral local storage.
+# Tempo chart 3.2.2 (Tempo 3.1.2): single binary, ephemeral local storage.
 
 replicas: 1
 
